@@ -19,6 +19,7 @@
 </p>
 
 <p>
+  <a href="#-preview">Preview</a> •
   <a href="#-fitur-utama">Fitur</a> •
   <a href="#-kompatibilitas">Kompatibilitas</a> •
   <a href="#-daftar-preset">Preset</a> •
@@ -33,6 +34,15 @@
 
 > [!NOTE]
 > **Cara kerja:** GTA V merender lampu kendaraan dalam tiga lapisan terpisah: **Mesh emissive** (garis LED, strip DRL, mika lampu), **Sorot cahaya** (cahaya yang jatuh ke aspal), dan **Corona** (titik cahaya bulat 2D yang menyilaukan). Dengan mengatur nilai `visualsettings.dat` melalui `SetVisualSettingFloat`, resource ini mematikan atau mengecilkan titik corona sambil mempertahankan strip LED tetap tajam dan sorot jalan tetap normal.
+
+---
+
+## 📸 Preview
+
+| Mobil Addon & Bawaan (Preset `off` — Malam) | Kapal / Boat (Preset `off`) |
+| :---: | :---: |
+| ![Preview Mobil Malam](.github/assets/preview-cars.jpg) | ![Preview Lampu Kapal](.github/assets/preview-boat.png) |
+| *Strip LED dan lampu belakang tampil tajam tanpa titik silau, sementara sorot lampu ke jalan tetap terang.* | *Lampu haluan kapal tampil bersih di atas air tanpa pendar corona berlebih.* |
 
 ---
 
@@ -128,10 +138,34 @@ local ok = exports.clean_vehicle_lights:SetPreset('clean')
 ## 🛠️ Referensi Teknis
 
 <details>
+<summary><strong>📖 Panduan Parameter <code>config/presets.lua</code> untuk Pemula</strong></summary>
+
+Penjelasan fungsi setiap baris pada `Config.FallbackDefaults` dan `Config.Presets`:
+
+| Parameter | Arti Sederhana |
+| :--- | :--- |
+| `misc.coronas.sizeScaleGlobal` | Ukuran "titik" pendar lampu secara global (mobil, motor, lampu jalan). `0.0` = titik mati total. |
+| `misc.coronas.intensityScaleGlobal` | Tingkat terang/silau dari titik lampu tersebut. `0.0` = tidak ada pendar titik sama sekali. |
+| `car.headlights.fullbeam.CoronaSizeMult` | Pengali ukuran titik saat menyalakan lampu jauh (*high beam*). |
+| `car.headlights.fullbeam.CoronaIntensityMult` | Pengali terang titik saat menyalakan lampu jauh (*high beam*). |
+| `boat.corona.size` / `intensity` | Ukuran dan terang titik lampu khusus pada kapal. |
+| `trafficLight.near.coronaSize` / `HDR` | Ukuran dan intensitas titik pada lampu lalu lintas (aktif saat skala global > `0.0`, seperti mode `clean` / `subtle`). |
+| `car.headlight.day/night.emissive.on` | Terang mika lampu depan & strip DRL saat siang dan malam hari. |
+| `car.taillight.day/night.emissive.on` | Terang lampu belakang normal saat siang dan malam hari. |
+| `car.brakelight.day/night.emissive.on` | Terang lampu rem saat menginjak rem (dibuat lebih terang dari taillight agar kontras). |
+| `car.reversinglight.day/night.emissive.on` | Terang lampu mundur berwarna putih saat gigi mundur. |
+| `car.indicator.day/night.emissive.on` | Terang lampu sein dan hazard. |
+| `car.defaultlight.day/night.emissive.on` | Terang lightbar/sirine polisi, EMS, dan lampu ekstra kendaraan. |
+
+</details>
+
+<details>
 <summary><strong>📁 Struktur Folder</strong></summary>
 
 ```text
 clean_vehicle_lights/
+├── .github/
+│   └── assets/            # Gambar preview README (tidak didownload client FiveM)
 ├── fxmanifest.lua         # Manifest Cerulean (Lua 5.4 + OAL aktif, standalone)
 ├── README.md              # Dokumentasi Bahasa Inggris (Default)
 ├── README.id.md           # Dokumentasi Bahasa Indonesia

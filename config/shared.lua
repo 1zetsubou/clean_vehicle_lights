@@ -1,14 +1,21 @@
 Config = Config or {}
 
--- Preset aktif untuk seluruh pemain ('off' | 'clean' | 'subtle' | 'default').
+-- Active preset enforced for all connected players ('off' | 'clean' | 'subtle' | 'default').
+--   'off'     -> Completely removes light dots (0.0) while boosting LEDs & sirens for crisp visuals
+--   'clean'   -> Shrinks light dots to a tiny pinpoint (0.12) while keeping faint glow on traffic lights & boats
+--   'subtle'  -> Softens stock light dots (~40% size) for a semi-vanilla feel
+--   'default' -> Leaves / restores each player's original GTA V or graphic pack settings
 Config.DefaultPreset = 'off'
 
--- Re-apply paksa berkala (ms). 0 = nonaktif (hemat penuh, mengandalkan event + StateCheckIntervalMs di bawah).
+-- Optional forced periodic re-apply interval in milliseconds.
+-- Keep at 0 for maximum efficiency (relies on events + StateCheckIntervalMs below).
 Config.ReapplyIntervalMs = 0
 
--- Deteksi otomatis ringan (ms) untuk memulihkan visual hanya ketika ada perpindahan interior,
--- cutscene selesai, atau nilai ter-reset oleh engine/script lain (tetap 0.00ms di resmon; 0 = nonaktif).
+-- Lightweight transition & drift check interval in milliseconds (stays at 0.00 ms in resmon).
+-- Automatically re-applies the active preset only if the player enters/exits an interior,
+-- finishes a cutscene, or another script/engine resets visualsettings. Set to 0 to disable.
 Config.StateCheckIntervalMs = 2000
 
--- Jika true, nilai emissive di preset tidak akan menurunkan nilai yang sudah lebih tinggi pada graphic pack pemain.
+-- When true, preset emissive brightness will never lower higher values already set by
+-- a player's client graphic pack (such as NVE, VisualV, or RadianceV).
 Config.PreserveHigherEmissive = true

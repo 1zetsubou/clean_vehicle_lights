@@ -115,7 +115,7 @@ function Visuals.ApplyPreset(presetName)
             local floatVal = finalVal + 0.0
             SetVisualSettingFloat(key, floatVal)
 
-            -- Prioritaskan key corona non-emissive sebagai sentinel deteksi reset
+            -- Prefer non-emissive corona key as the drift detection sentinel
             if not sentinelKey or (key == 'misc.coronas.sizeScaleGlobal') then
                 sentinelKey = key
                 sentinelValue = floatVal
@@ -126,7 +126,7 @@ function Visuals.ApplyPreset(presetName)
     return true
 end
 
----Cek cepat (1 key sentinel) apakah engine/script lain me-reset visualsettings.dat.
+---Quick 1-key sentinel check to detect if GTA engine or another script reset visualsettings.dat.
 ---@return boolean
 function Visuals.HasDrifted()
     if activePreset == 'default' or not sentinelKey or type(sentinelValue) ~= 'number' then

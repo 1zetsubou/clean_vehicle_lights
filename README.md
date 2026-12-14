@@ -19,6 +19,7 @@
 </p>
 
 <p>
+  <a href="#-preview">Preview</a> •
   <a href="#-features">Features</a> •
   <a href="#-compatibility">Compatibility</a> •
   <a href="#-presets">Presets</a> •
@@ -33,6 +34,15 @@
 
 > [!NOTE]
 > **How it works:** GTA V renders vehicle lighting in three separate layers: **Emissive meshes** (LED bars, DRL strips, lenses), **Projected beams** (light cast onto the road), and **Coronas** (the harsh 2D circular glare dot). By tuning `visualsettings.dat` floats at runtime via `SetVisualSettingFloat`, this resource eliminates or scales down the corona dot while preserving razor-sharp LED strips and road illumination.
+
+---
+
+## 📸 Preview
+
+| Addon & Vanilla Cars (`off` Preset — Night) | Watercraft / Boats (`off` Preset) |
+| :---: | :---: |
+| ![Addon and Vanilla Cars Preview](.github/assets/preview-cars.jpg) | ![Boat Lights Preview](.github/assets/preview-boat.png) |
+| *Crisp LED bars and clean taillights with zero glaring dots while keeping road beam illumination intact.* | *Clean boat bow lights with zero oversized corona flare on water.* |
 
 ---
 
@@ -128,10 +138,34 @@ local ok = exports.clean_vehicle_lights:SetPreset('clean')
 ## 🛠️ Technical Reference
 
 <details>
+<summary><strong>📖 Beginner's Guide to <code>config/presets.lua</code> Parameters</strong></summary>
+
+Each line inside `Config.FallbackDefaults` and `Config.Presets` controls one specific lighting behavior in GTA V:
+
+| Parameter | Plain-English Meaning |
+| :--- | :--- |
+| `misc.coronas.sizeScaleGlobal` | Overall size of all glowing light "dots" (cars, bikes, streetlights). `0.0` turns dots completely off. |
+| `misc.coronas.intensityScaleGlobal` | Overall brightness of those glowing light dots. `0.0` removes their glare completely. |
+| `car.headlights.fullbeam.CoronaSizeMult` | Extra dot size multiplier when turning on high-beams (full beams). |
+| `car.headlights.fullbeam.CoronaIntensityMult` | Extra dot brightness multiplier when turning on high-beams. |
+| `boat.corona.size` / `intensity` | Size and brightness of light dots specifically on boats/watercraft. |
+| `trafficLight.near.coronaSize` / `HDR` | Size and glow strength of street traffic signals (active when global corona > `0.0`, e.g., `clean` / `subtle`). |
+| `car.headlight.day/night.emissive.on` | Brightness of front headlight lenses and DRL strips during day and night. |
+| `car.taillight.day/night.emissive.on` | Brightness of rear running taillights during day and night. |
+| `car.brakelight.day/night.emissive.on` | Brightness of brake lights when braking (kept higher than taillights for clear visibility). |
+| `car.reversinglight.day/night.emissive.on` | Brightness of white reverse lights when reversing. |
+| `car.indicator.day/night.emissive.on` | Brightness of amber turn signals and hazard lights. |
+| `car.defaultlight.day/night.emissive.on` | Brightness of emergency police/EMS lightbars, sirens, and auxiliary vehicle lights. |
+
+</details>
+
+<details>
 <summary><strong>📁 Project Structure</strong></summary>
 
 ```text
 clean_vehicle_lights/
+├── .github/
+│   └── assets/            # README preview screenshots (ignored by FiveM client streaming)
 ├── fxmanifest.lua         # Cerulean manifest (Lua 5.4 + OAL enabled, standalone)
 ├── README.md              # English documentation (Default)
 ├── README.id.md           # Indonesian documentation
