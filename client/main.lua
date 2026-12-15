@@ -2,8 +2,11 @@ local Visuals = CleanLights.Visuals
 local isReady = false
 local reapplyPending = false
 
-local REAPPLY_EVENTS = {
+local LOCAL_REAPPLY_EVENTS = {
     'playerSpawned',
+}
+
+local NET_REAPPLY_EVENTS = {
     'QBCore:Client:OnPlayerLoaded',
     'esx:playerLoaded',
     'qbx_medical:client:playerRevived',
@@ -85,8 +88,14 @@ CreateThread(function()
     end
 end)
 
-for i = 1, #REAPPLY_EVENTS do
-    AddEventHandler(REAPPLY_EVENTS[i], function()
+for i = 1, #LOCAL_REAPPLY_EVENTS do
+    AddEventHandler(LOCAL_REAPPLY_EVENTS[i], function()
+        scheduleReapply(1500)
+    end)
+end
+
+for i = 1, #NET_REAPPLY_EVENTS do
+    RegisterNetEvent(NET_REAPPLY_EVENTS[i], function()
         scheduleReapply(1500)
     end)
 end
